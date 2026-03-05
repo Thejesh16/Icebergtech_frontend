@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
-  Typography,
   Button,
   IconButton,
   Drawer,
@@ -15,7 +14,7 @@ import { Link } from "react-router-dom";
 const navItems = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "Services", path: "/services" },
+  { name: "Our Services", path: "/services" },
   { name: "Our Product", path: "/products" },
   { name: "Blog", path: "/blog" },
   { name: "Contact Us", path: "/contact" },
@@ -29,37 +28,56 @@ const Navbar = () => {
   };
 
   return (
-    <AppBar position="sticky" elevation={1}>
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        backgroundColor: "background.paper",
+        borderBottom: "1px solid",
+        borderColor: "primary.100",
+      }}
+    >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
         
         {/* Logo */}
-        <Typography
-          variant="h6"
-          component={Link}
-          to="/"
-          sx={{ textDecoration: "none", color: "primary.main", fontWeight: 700 }}
-        >
-          Icebergs
-        </Typography>
+        <Box component={Link} to="/" sx={{ display: "flex", alignItems: "center" }}>
+          <img
+            src="/images/logo.png"
+            alt="Icebergs"
+            style={{ height: "40px" }}
+          />
+        </Box>
 
         {/* Desktop Menu */}
-        <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
+        <Box sx={{ display: { xs: "none", md: "flex" }, gap: 1 }}>
+
           {navItems.map((item) => (
             <Button
               key={item.name}
               component={Link}
               to={item.path}
-              color="inherit"
+              sx={{
+                color: "primary.main",
+                fontWeight: 600,
+                px: 2,
+                "&:hover": {
+                  backgroundColor: "primary.50",
+                },
+              }}
             >
               {item.name}
             </Button>
           ))}
+
         </Box>
 
         {/* Mobile Menu Icon */}
         <IconButton
-          sx={{ display: { xs: "flex", md: "none" } }}
           onClick={handleDrawer}
+          sx={{
+            display: { xs: "flex", md: "none" },
+            color: "primary.main",
+          }}
         >
           <MenuIcon />
         </IconButton>
@@ -67,27 +85,34 @@ const Navbar = () => {
       </Toolbar>
 
       {/* Mobile Drawer */}
-      <Drawer
-        anchor="right"
-        open={mobileOpen}
-        onClose={handleDrawer}
-      >
-        <Box sx={{ width: 250, p: 2 }}>
+      <Drawer anchor="right" open={mobileOpen} onClose={handleDrawer}>
+        <Box
+          sx={{
+            width: 260,
+            p: 2,
+            backgroundColor: "background.paper",
+            height: "100%",
+          }}
+        >
           {navItems.map((item) => (
             <Button
               key={item.name}
               component={Link}
               to={item.path}
               fullWidth
-              sx={{ justifyContent: "flex-start", mb: 1 }}
               onClick={handleDrawer}
+              sx={{
+                justifyContent: "flex-start",
+                mb: 1,
+                color: "primary.main",
+                fontWeight: 600,
+              }}
             >
               {item.name}
             </Button>
           ))}
         </Box>
       </Drawer>
-
     </AppBar>
   );
 };

@@ -4,44 +4,45 @@ import typography from "./typography";
 import breakpoints from "./breakpoints";
 import shadows from "./shadows";
 
-export const createAppTheme = () => {
-  return createTheme({
-    palette,
-    typography,
-    breakpoints,
-    shadows,
+const ThemeFactory = createTheme({
+  palette,
+  typography,
+  breakpoints,
+  shadows,
 
-    shape: {
-      borderRadius: 12,
-    },
+  shape: {
+    borderRadius: 10,
+  },
 
-    components: {
-      MuiButton: {
-        styleOverrides: {
-          root: {
-            borderRadius: 10,
-            padding: "10px 20px",
-          },
-        },
-      },
-
-      MuiCard: {
-        styleOverrides: {
-          root: {
-            borderRadius: 16,
-            padding: "10px",
-          },
-        },
-      },
-
-      MuiAppBar: {
-        styleOverrides: {
-          root: {
-            backgroundColor: "#ffffff",
-            color: "#1F2F3A",
-          },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 8,
+          textTransform: "none",
+          fontWeight: 600,
         },
       },
     },
-  });
-};
+
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          backgroundColor: "#ffffff",
+          boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+        },
+      },
+    },
+
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+          boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+        },
+      },
+    },
+  },
+});
+
+export default ThemeFactory;
